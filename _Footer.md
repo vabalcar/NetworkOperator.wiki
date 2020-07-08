@@ -1,0 +1,1 @@
+Part of the content of this wiki is in Czech since NetworkOperator was created as a credit program during my studies at Charles University in Prague.
