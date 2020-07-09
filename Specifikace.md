@@ -541,7 +541,7 @@ získaných od jádra NetworkOperatoru. GUI poběží na vlastním vlákně (viz
 
 ### Načítací obrazovka
 
-<img src="images\gui1-loading.png" width="38%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/gui1-loading.png" width="38%" />
 
 Po spuštění se zobrazí načítací obrazovka, která bude zobrazovat
 informace o průběhu načítání pluginů a procesu vytváření sítě. Zprávy
@@ -551,7 +551,7 @@ dokončení spuštění NetworkOperatoru a sítě se zobrazí ovládací panel.
 
 ### Ovládací panel
 
-<img src="images\gui2-control-panel.png" width="38%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/gui2-control-panel.png" width="38%" />
 
 Bude obsahovat tabulku všech dostupných operací, která bude mít dva
 sloupce. V prvním sloupci bude tlačítko pro změnu stavu obsahující ikonu
@@ -570,7 +570,7 @@ prohlížeči uživatele.
 
 ### Přehled běžící operace
 
-<img src="images\gui3-mousesahring-overview-running.png" width="38%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/gui3-mousesahring-overview-running.png" width="38%" />
 
 Předpokládejme, že uživatel v ovládacím panelu klikne na
 \"MouseSharing\". Poté se mu zobrazí přehled výše. V přehledu bude název
@@ -600,7 +600,7 @@ proto ho již vícekrát popisovat nebudu.
 
 ### Přehled zastavené operace
 
-<img src="images\gui4-mousesahring-overview-stopped.png" width="38%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/gui4-mousesahring-overview-stopped.png" width="38%" />
 
 Po zastavení operace kliknutím na tlačítko \"Stop\" bude vypadat přehled
 operace jako na obrázku výše.
@@ -610,9 +610,9 @@ MouseSharing.
 
 ### Konfigurace sousednosti monitorů počítačů
 
-<img src="images\gui5-screen-positions-settings.png" width="38%" />
-<img src="images\gui6-screen-positions-settings-changed.png" width="38%" />
-<img src="images\gui7-screen-positions-settings-big-matrix.png" width="38%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/gui5-screen-positions-settings.png" width="38%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/gui6-screen-positions-settings-changed.png" width="38%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/gui7-screen-positions-settings-big-matrix.png" width="38%" />
 
 Konfigurace sousednosti monitorů počítačů bude obsahovat nadpis, pod
 kterým se bude nacházet vysouvací seznam s počtem počítačů, pro které

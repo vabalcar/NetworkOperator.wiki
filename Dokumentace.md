@@ -321,8 +321,8 @@ prováděno pro příslušný controller.
 
 ### Načítací obrazovka
 
-<img src="images\loading.png" width="38%" />
-<img src="images\connecting.png" width="38%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/loading.png" width="38%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/connecting.png" width="38%" />
 
 Po spuštění se zobrazí načítací obrazovka, která zobrazuje informace o
 průběhu načítání pluginů a procesu připojování k síti. Zprávy jsou do
@@ -333,7 +333,7 @@ ovládací panel.
 
 ### Ovládací panel
 
-<img src="images\control-panel.png" width="38%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/control-panel.png" width="38%" />
 
 Obsahuje tabulku všech dostupných operací, která má dva sloupce. V
 prvním sloupci je tlačítko pro změnu stavu operace obsahující ikonu
@@ -352,7 +352,7 @@ uživatele.
 
 ### Přehled běžící operace
 
-<img src="images\running-operation-overview.png" width="38%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/running-operation-overview.png" width="38%" />
 
 V přehledu lze nalézt název operace, krátký popis operace, ukazatel
 stavu operace, tlačítko umožňující změnu stavu operace a nastavení.\
@@ -374,15 +374,15 @@ dostal. Toto tlačítko se vždy chová stejně.
 
 ### Přehled zastavené operace
 
-<img src="images\stopped-operation-overview.png" width="38%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/stopped-operation-overview.png" width="38%" />
 
 Po zastavení operace kliknutím na tlačítko \"Stop\" vypadá přehled
 operace jako na obrázku výše.
 
 ### Konfigurace vzájemného rozmístění počítačů
 
-<img src="images\screen-positions-settings-green-field.png" width="48%" />
-<img src="images\screen-positions-settings-red-field.png" width="48%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/screen-positions-settings-green-field.png" width="48%" />
+<img src="https://raw.githubusercontent.com/wiki/vabalcar/NetworkOperator/images/screen-positions-settings-red-field.png" width="48%" />
 
 Konfigurace vzájemného rozmístění počítačů funguje tak, že ve chvíli,
 kdy uživatel klikne na nějaké pole obsahující název počítače (řetězec),
