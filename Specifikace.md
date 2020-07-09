@@ -17,7 +17,7 @@ ovládanými počítači se bude provádět přijetím myši na okraj monitoru,
 okrajem monitoru). Výsledný efekt způsobí, že myš z monitoru jednoho
 počítače přejede na monitor druhého počítače a bude jej moct ihned
 ovládat. Klávesnice bude vždy ovládat právě ten počítač, na kterém se
-právě nachází sdílená myš. - .5 K čemu je to dobré?Uživatelé používající
+právě nachází sdílená myš. K čemu je to dobré?Uživatelé používající
 více počítačů najednou se často dostávají do situací, kdy některý z
 počítačů používají k provádění delší dobu trvajících operací, které se
 dějí téměř sami, jen čas od času potřebují, aby uživatel někam klikl
@@ -119,14 +119,14 @@ Nyní již samotné schéma:
 
 ### Rozdělení softwarových komponent
 
-- .5 Jádro tvoří všechny světle modré komponenty. Bude naprogramováno
+- Jádro tvoří všechny světle modré komponenty. Bude naprogramováno
 jako univerzální, tudíž mu bude stačit dodat nějaké uživatelské a
 komunikační rozhraní a celý program bude fungovat. To znamená, že když
 někdo sestrojí a naprogramuje mechanické uživatelské rozhraní a
 komunikační rozhraní pracující s kouřovými signály, bude moct provádět s
 těmito rozhraními kompatibilní operace.
 
-- .5 Komponenty z pluginů jsou komponenty mající tmavě modrou barvu.
+- Komponenty z pluginů jsou komponenty mající tmavě modrou barvu.
 Tvoří samotnou realizaci operací. Operace, které budou konfigurovatelné,
 budou závislé na použitém uživatelském rozhraní. Nebudou-li operace
 implementovat podporu pro použité uživatelské rozhraní, bude možné
@@ -137,12 +137,12 @@ operací, například sdílení myši na systému komunikace pomocí kouřových
 signálů způsobí nepohodlné používání této operace. Operace mohou být
 dále závislé na použitém operačním systému.
 
-- .5 Implementace komunikačních rozhraní jsou znázorněny zelenou barvou.
+- Implementace komunikačních rozhraní jsou znázorněny zelenou barvou.
 Grafické uživatelské rozhraní slouží k zajištění komunikace mezi
 uživatelem a programem a NetworkCommunicator bude sloužit k zajištění
 komunikace mezi navzájem komunikujícími systémy (počítači).
 
-- .5 O (ne)závislosti NetworkOperatoru Použité implementace
+- O (ne)závislosti NetworkOperatoru Použité implementace
 komunikačních rozhraní způsobí natolik zásadní závislost na vlastnostech
 systému, na kterém je NetworkOperator spuštěn, že pokud je daný systém
 nekompatibilní, pak se program buď nespustí nebo je po spuštění ukončen
@@ -154,7 +154,7 @@ operace používat.
 
 ### Softwarové komponenty jádra
 
-- .5 Operator Přijímá požadavky svých sousedů, zpracovává je a předává
+- Operator Přijímá požadavky svých sousedů, zpracovává je a předává
 dál. Tato komponenta také bude spravovat vlákna jádra a řídit proces
 načítání. Dále bude Operator obsahovat tabulku (identifikátorů) operací
 a jejich stavů. Při každé změně této tabulky bude o této změně
@@ -167,7 +167,7 @@ jejich stavů je umožnit uživateli operace pozastavit a znovu spustit.\
 ***Hlavní problémy k řešení:*** správné předávání informací, registr
 operací, řízení vláken a načítání programu
 
-- .5 PluginManager Bude načítat pluginy obsahující definice operací z
+- PluginManager Bude načítat pluginy obsahující definice operací z
 předem smluveného adresáře na disku. PluginManager projde všechny \*.dll
 soubory v tomto adresáři a pokusí se je načíst jako pluginy. K tomuto
 účelu bude používat reflection. V případě, že některý ze souborů nebude
@@ -176,7 +176,7 @@ předá UserInterfaceu a to zpracuje tuto zprávu (předá ji uživateli).\
 \
 ***Hlavní problém k řešení:*** načítání pluginů pomocí reflection
 
-- .5 Configurator Zajišťuje uložení a načtení konfigurace.\
+- Configurator Zajišťuje uložení a načtení konfigurace.\
 \
 Konfigurovatelná třída bude třída implementující rozhraní IConfigurable,
 které vznikne právě za tímto účelem. Tím se zaváže ke schopnosti
@@ -196,7 +196,7 @@ konfigurovatelné třídy.\
 \
 ***Hlavní problém k řešení:*** práce s textovými soubory.
 
-- .5 OperationCreator přijímá požadavky na provedení operací, převádí je
+- OperationCreator přijímá požadavky na provedení operací, převádí je
 na operace a ty předává ke zpracování Operatoru. Zásadní pro
 OperationCreator bude způsob, jakým tyto požadavky bude přijímat a
 zpracovávat. OperationCreator totiž bude sloužit jako rozhraní pro
@@ -226,7 +226,7 @@ převádění (platných)\
 požadavků na operaci na operace, lock-free fronta, pozastavování /
 spouštění operací
 
-- .5 OperationProcessor Bude sloužit jako rozhraní pro komunikaci mezi
+- OperationProcessor Bude sloužit jako rozhraní pro komunikaci mezi
 operacemi a Operatorem a každá operace do něj zaregistruje svůj
 ActionRequestProcessor, kterému je poté přiřazeno vlákno, tudíž každý
 ActionRequestProcessor poběží na samostatném vlákně. OperationProcessor
@@ -250,7 +250,7 @@ pozastavené operace.\
 lock-free front, převádění operací na požadavky na akci a předávání
 požadavků na akci, pozastavování / spouštění operací
 
-- .5 OperandSelector Přijímá operace k odeslání od Operatoru a zajišťuje
+- OperandSelector Přijímá operace k odeslání od Operatoru a zajišťuje
 výběr cílových počítačů, na kterých se má operace provést. K operaci
 přidá jméno komunikanta, kterému se má daná operace poslat. K tomu bude
 mít pro každou operaci zaregistrovaný její vlastní OperandSelector,
@@ -268,7 +268,7 @@ nebudou šířit.\
 ***Hlavní problémy k řešení:*** registr OperandSelectorů, přidávání
 adresátů k operacím, vzájemná komunikace OperandSelectorů
 
-- .5 CommunicationInterface Bude sloužit jako komunikační rozhraní mezi
+- CommunicationInterface Bude sloužit jako komunikační rozhraní mezi
 jádrem NetworkOperatoru a nějakou konkrétní realizací komunikátoru. Bude
 jádru (konkrétně OperandSelectoru) předávat přijaté zprávy a operace a
 zprostředkovávat odeslání zpráv dalším komunikantům.\
@@ -276,7 +276,7 @@ zprostředkovávat odeslání zpráv dalším komunikantům.\
 ***Hlavní problém k řešení:*** komunikace mezi jádrem NetworkOperatoru a
 nějakou konkrétní realizací komunikátoru
 
-- .5 UserInterface Bude sloužit jako komunikační rozhraní mezi jádrem
+- UserInterface Bude sloužit jako komunikační rozhraní mezi jádrem
 NetworkOperatoru a nějakou konkrétní realizací uživatelského rozhraní.
 Bude jádru (konkrétně Operatoru) předávat požadavky uživatele a
 realizaci uživatelského rozhraní zprávy z jádra NetworkOperatoru.\
@@ -286,7 +286,7 @@ nějakou konkrétní realizací uživatelského rozhraní
 
 ### Softwarové komponenty pluginů
 
-- .5 KeyLogger Bude implementací OperationRequestCreatoru pro operaci
+- KeyLogger Bude implementací OperationRequestCreatoru pro operaci
 sdílení klávesnice, bude monitorovat klávesnici a převádět všechny
 vstupy uživatele pomocí klávesnice na požadavky na operaci. To bude
 zajištěno tím, že KeyLogger bude pracovat s knihovnou pro monitorování a
@@ -298,13 +298,13 @@ jeho předání OperationCreatoru.\
 \
 ***Hlavní problém k řešení:*** spolupráce C\#u a C++
 
-- .5 MouseLogger Bude fungovat analogicky jako KeyLogger, pouze s tím
+- MouseLogger Bude fungovat analogicky jako KeyLogger, pouze s tím
 rozdílem, že bude pracovat s daty popisujícími vstupy myši pomocí k
 tomuto účelu napsané C++ové knihovny.\
 \
 ***Hlavní problém k řešení:*** spolupráce C\#u a C++
 
-- .5 KeySimulator Bude provádět akce uživatelského vstupu pomocí
+- KeySimulator Bude provádět akce uživatelského vstupu pomocí
 klávesnice. De facto půjde o simulátor klávesnice. To bude zajištěno
 tím, že KeySimulator bude pracovat s knihovnou pro monitorování a
 simulování klávesnice, která bude napsána v C++ a která bude komunikovat
@@ -312,13 +312,13 @@ s Windows API. Tato knihovna bude používána C\#ovým kódem.\
 \
 ***Hlavní problém k řešení:*** spolupráce C\#u a C++
 
-- .5 MouseSimulator Bude fungovat analogicky jako KeySimulator, pouze s
+- MouseSimulator Bude fungovat analogicky jako KeySimulator, pouze s
 tím rozdílem, že bude provádět akce myši pomocí k tomuto účelu napsané
 C++ové knihovny.\
 \
 ***Hlavní problém k řešení:*** spolupráce C\#u a C++
 
-- .5 ScreenEdgeSelector Bude jediný implementovaný OperandSelector. Bude
+- ScreenEdgeSelector Bude jediný implementovaný OperandSelector. Bude
 si vždy pamatovat jednoho adresáta a bude komunikovat s MouseSimulatorem
 a MouseLoggerem, od kterých bude zjišťovat, zdali se kurzor myši
 nenachází na okraji (hraně) monitoru. Pokud ano, tak dle uživatelské
@@ -347,15 +347,15 @@ upravovat jeho konfiguraci (matici sousednosti).\
 
 ### Softwarové komponenty sloužící jako implementace komunikačních rozhraní
 
-- .5 NetworkCommunicator Je specifikován v podsekci \"Síť\".
+- NetworkCommunicator Je specifikován v podsekci \"Síť\".
 
-- .5 GraphicalUserInterface Je specifikováno v podsekci \"GUI\".
+- GraphicalUserInterface Je specifikováno v podsekci \"GUI\".
 
 ### Implementované operace
 
 V odevzdané verzi budou napsané následující operace:
 
-- .5 Sdílení myši
+- Sdílení myši
 
 1.  OperationRequestCreator této operace bude MouseLogger.
 
@@ -365,7 +365,7 @@ V odevzdané verzi budou napsané následující operace:
 
 4.  Tato operace nebude konfigurovatelná.
 
-- .5 Sdílení klávesnice
+- Sdílení klávesnice
 
 1.  OperationRequestCreator této operace bude KeyLogger.
 
@@ -377,14 +377,14 @@ V odevzdané verzi budou napsané následující operace:
 
 ### Ukázka provedení operace
 
-- .5 Znázornění povedení operace je graf, který splňuje následující:
+- Znázornění povedení operace je graf, který splňuje následující:
 
 1.  Znázornění provedení operace je schéma architektury.
 
 2.  Tmavě zelené komponenty jsou ty, které se budou podílet na provedení
     dané operace, světle modré ty ostatní.
 
-- .5 Vytvoření operace stisknutí klávesy na zdrojovém počítači Nechť je
+- Vytvoření operace stisknutí klávesy na zdrojovém počítači Nechť je
 počítač, který vytvoří operaci, nazýván zdrojový. Pak je vytvoření
 operace stisknutí klávesy na zdrojovém počítači následující posloupnost
 kroků:
@@ -416,7 +416,7 @@ Komponenty, které byly použity pro vytvoření operace stisknutí klávesy
 na zdrojovém počítači, lze vidět na následujícím znázornění povedení
 operace:
 
-- .5 Provedení operace stisknutí klávesy na cílovém počítači Nechť je
+- Provedení operace stisknutí klávesy na cílovém počítači Nechť je
 počítač, na kterém je operace prováděna označen jako cílový. Pak je
 provedení operace stisknutí klavesy na cílovém počítači následující
 posloupnost kroků:
@@ -470,7 +470,7 @@ Operace NetworkCommunicatoru budou následující:
 
 6.  Zkontrolování stavu jakéhokoliv počítače, který je připojený k síti.
 
-- .5 Vytvoření sítě Bude fungovat tak, že všechna zařízení, která budou
+- Vytvoření sítě Bude fungovat tak, že všechna zařízení, která budou
 chtít vytvořit síť, začnou broadcastovat informaci o svém potenciálu být
 server. Tento potenciál bude číslo mající následující hodnotu:
 $$((\sum_{p \in \{procesory\ klienta\}} frekvence(p) * 100) + l) * r ,$$
@@ -496,7 +496,7 @@ jako identifikátory příjemců operací (adresátů). Adresy klientů zná
 pouze server. Ve chvíli, kdy se připojí k právě vytvořenému serveru
 poslední klient, který se podílel na vytváření sítě, je síť vytvořena.
 
-- .5 Připojení k síti Když se chce klient připojit k síti, tak pokud zná
+- Připojení k síti Když se chce klient připojit k síti, tak pokud zná
 adresu serveru, připojí se k němu bez problému způsobem popsaným výše.
 Pokud klient adresu nezná, začne vysílat broadcast zprávu obsahující
 jeho potenciál být serverem do broadcast domény, kde pokud žádný server
@@ -505,27 +505,27 @@ Pokud již síť byla vytvořena a existuje v ní server, který dostane
 broadcast zprávu, pošle klientovi informace, pomocí kterých se k serveru
 připojí stejným způsobem, jako se připojí klienti vytvářející síť.
 
-- .5 Odpojení od sítě Klient serveru oznámí, že se odpojuje od sítě a
+- Odpojení od sítě Klient serveru oznámí, že se odpojuje od sítě a
 server o této skutečnosti informuje všechny ostatní klienty. S
 probíhajícími operacemi se vypořádá každý klient podle vůle uživatele.
 Pokud se od sítě odpojí server, oznámí tuto skutečnost klientům a ti
 vytvoří síť znovu s jiným serverem.
 
-- .5 Odeslání operace jinému zařízení v síti Bude fungovat tak, že
+- Odeslání operace jinému zařízení v síti Bude fungovat tak, že
 klient pošle operaci se jménem příjemce serveru a server ji odešle
 příjemci.
 
-- .5 Přijetí operace od jiného zařízení v síti Operace bude přijata od
+- Přijetí operace od jiného zařízení v síti Operace bude přijata od
 serveru, kterému ji nějaké jiné zařízení poslalo předtím.
 
-- .5 Kontrola stavu jiného klienta Bude moct být na požádání provedena
+- Kontrola stavu jiného klienta Bude moct být na požádání provedena
 serverem. Server bude tuto kontrolu provádět pravidelně sám.
 
-- .5 Vlákna v NetworkCommunicatoru Klient bude používat jedno vlákno,
+- Vlákna v NetworkCommunicatoru Klient bude používat jedno vlákno,
 server bude používat jedno vlákno pro každého připojeného klienta a
 jedno hlavní vlákno.
 
-- .5 Poznámka Součásti server a klient budou obsaženy v
+- Poznámka Součásti server a klient budou obsaženy v
 NetworkCommunicatoru.
 
 Grafické uživatelské rozhraní
@@ -541,7 +541,7 @@ získaných od jádra NetworkOperatoru. GUI poběží na vlastním vlákně (viz
 
 ### Načítací obrazovka
 
-![image](gui1-loading.png){width="8cm"}
+<image src="images\gui1-loading.png" width="38%" />
 
 Po spuštění se zobrazí načítací obrazovka, která bude zobrazovat
 informace o průběhu načítání pluginů a procesu vytváření sítě. Zprávy
@@ -551,7 +551,7 @@ dokončení spuštění NetworkOperatoru a sítě se zobrazí ovládací panel.
 
 ### Ovládací panel
 
-![image](gui2-control-panel.png){width="8cm"}
+<image src="images\gui2-control-panel.png" width="38%" />
 
 Bude obsahovat tabulku všech dostupných operací, která bude mít dva
 sloupce. V prvním sloupci bude tlačítko pro změnu stavu obsahující ikonu
@@ -570,7 +570,7 @@ prohlížeči uživatele.
 
 ### Přehled běžící operace
 
-![image](gui3-mousesahring-overview-running.png){width="8cm"}
+<image src="images\gui3-mousesahring-overview-running.png" width="38%" />
 
 Předpokládejme, že uživatel v ovládacím panelu klikne na
 \"MouseSharing\". Poté se mu zobrazí přehled výše. V přehledu bude název
@@ -593,26 +593,26 @@ Settings\", na které když uživatel klikne, otevře se konfigurace
 sousednosti monitorů počítačů, kterou bude používat (a WPF prvky k
 jejímu zajištění dodávat) EdgeScreenSelector.
 
-- .5 Tlačítko zpět Bude se vždy nacházet vedle nadpisu daného okna a
+- Tlačítko zpět Bude se vždy nacházet vedle nadpisu daného okna a
 bude vracet GUI o jeden krok zpět, na tu část GUI, ze které se na tu
 současnou uživatel dostal. Toto tlačítko se vždy bude chovat stejně,
 proto ho již vícekrát popisovat nebudu.
 
 ### Přehled zastavené operace
 
-![image](gui4-mousesahring-overview-stopped.png){width="8cm"}
+<image src="images\gui4-mousesahring-overview-stopped.png" width="38%" />
 
 Po zastavení operace kliknutím na tlačítko \"Stop\" bude vypadat přehled
 operace jako na obrázku výše.
 
-- .5 KeyboardSharing overview Bude vypadat analogicky přehledu operace
+- KeyboardSharing overview Bude vypadat analogicky přehledu operace
 MouseSharing.
 
 ### Konfigurace sousednosti monitorů počítačů
 
-![image](gui5-screen-positions-settings.png){width="8cm"}
-![image](gui6-screen-positions-settings-changed.png){width="8cm"}
-![image](gui7-screen-positions-settings-big-matrix.png){width="8cm"}
+<image src="images\gui5-screen-positions-settings.png" width="38%" />
+<image src="images\gui6-screen-positions-settings-changed.png" width="38%" />
+<image src="images\gui7-screen-positions-settings-big-matrix.png" width="38%" />
 
 Konfigurace sousednosti monitorů počítačů bude obsahovat nadpis, pod
 kterým se bude nacházet vysouvací seznam s počtem počítačů, pro které
@@ -627,7 +627,7 @@ sousednosti monitorů počítačů.\
 Konfigurátor matice sousednosti počítačů bude naprogramovaný pomocí
 vlastního WPF control, kterému budu říkat BigMatrixLayout.
 
-- .5 BigMatrixLayout Bude WPF control, který bude obsahovat matici polí,
+- BigMatrixLayout Bude WPF control, který bude obsahovat matici polí,
 přičemž v každém poli bude moct být jakýkoli WPF control. Ze samotné
 matice polí uvidí uživatel pouze část (podmatici). Pokud se uživatel
 bude chtít posunout do oblasti, která není vidět, stačí, aby myší najel
@@ -654,7 +654,7 @@ poli se operace přesunu pole / prohození polí zruší a přesouvané pole se
 vrátí na svou původní pozici. Po puštění levého tlačítka myši na vhodném
 poli se přesun / prohození provede.
 
-- .5 Použití BigMatrixLayoutu ke konfiguraci matice sousednosti
+- Použití BigMatrixLayoutu ke konfiguraci matice sousednosti
 ScreenEdgeSelectoru Nyní popišme, jakým způsobem bude BigMatrixLayout
 použit (specifikován) ke konfiguraci ScreenEdgeSelectoru. Pole, na
 kterém bude počítač, bude modré a bude obsahovat vysouvací seznam s

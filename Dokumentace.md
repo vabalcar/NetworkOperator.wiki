@@ -141,7 +141,7 @@ dat (nebo řetězců jako takových). Tuto funkci, jak název napovídá,
 zastává Configurator. Každou ukládanou strukturu ukládá do samostatného
 souboru do složky Configuration.
 
-- .5 Proces načítání je zajištěný třídami PluginManager a Loader,
+- Proces načítání je zajištěný třídami PluginManager a Loader,
 využívá reflection a načítá jednotlivé třídy komponent v následujícím
 pořadí: OperandSelectory, operace, komunikační rozhraní.
 
@@ -261,7 +261,7 @@ Operace NetworkCommunicatoru jsou následující:
 
 6.  Přijetí požadavku na akci od jiného zařízení v síti
 
-- .5 Vytvoření sítě Funguje tak, že všechna zařízení, která chtějí
+- Vytvoření sítě Funguje tak, že všechna zařízení, která chtějí
 vytvořit síť, začnou broadcastovat informaci o svém potenciálu být
 server. Tento potenciál je číslo mající následující hodnotu:
 $$((\sum_{p \in \{procesory\ klienta\}} frekvence(p) * 100) + l) * r ,$$
@@ -286,7 +286,7 @@ operací (adresátů). Ve chvíli, kdy se připojí k právě vytvořenému
 serveru poslední klient, který se podílel na vytváření sítě, je síť
 vytvořena.
 
-- .5 Připojení k síti Když se chce klient připojit k síti, tak pokud zná
+- Připojení k síti Když se chce klient připojit k síti, tak pokud zná
 adresu serveru, připojí se k němu bez problému způsobem popsaným výše.
 Pokud klient adresu nezná, začne vysílat broadcast zprávu obsahující
 jeho potenciál být serverem do broadcast domény, kde pokud žádný server
@@ -296,18 +296,18 @@ informace, pomocí kterých se k serveru připojí stejným způsobem, jako se
 připojí klienti vytvářející síť (pošle zprávu s nejvyšším možným
 potenciálem).
 
-- .5 Odpojení od sítě Klient se odpojí od sítě libovolným způsobem, což
+- Odpojení od sítě Klient se odpojí od sítě libovolným způsobem, což
 detekuje server a o této skutečnosti informuje všechny ostatní klienty.
 S probíhajícími operacemi se vypořádá každý klient podle vůle uživatele.
 
-- .5 Odeslání požadavku na akci jinému zařízení v síti V tomto případě
+- Odeslání požadavku na akci jinému zařízení v síti V tomto případě
 jsou dvě možnosti - každý OperandSelector si může zvolit, zdali chce
 používat spolehlivý nebo nespolehlivý přenos. Pokud si zvolí spolehlivý
 přenos, pošle klient požadavek na akci jménem příjemce serveru a server
 ji odešle příjemci. V případě nespolehlivého přenosu se posílají
 požadavky na akci rovnou cílovému klientovi.
 
-- .5 Přijetí požadavku na akci od jiného zařízení v síti Požadavek na
+- Přijetí požadavku na akci od jiného zařízení v síti Požadavek na
 akci bude přijat a předán odpovídající operaci, resp. jejímu
 ActionRequestProcessoru.
 
@@ -321,7 +321,8 @@ prováděno pro příslušný controller.
 
 ### Načítací obrazovka
 
-![image](loading.png){width="8cm"} ![image](connecting.png){width="8cm"}
+<image src="images\loading.png" width="38%" />
+<image src="images\connecting.png" width="38%" />
 
 Po spuštění se zobrazí načítací obrazovka, která zobrazuje informace o
 průběhu načítání pluginů a procesu připojování k síti. Zprávy jsou do
@@ -332,7 +333,7 @@ ovládací panel.
 
 ### Ovládací panel
 
-![image](control-panel.png){width="8cm"}
+<image src="images\control-panel.png" width="38%" />
 
 Obsahuje tabulku všech dostupných operací, která má dva sloupce. V
 prvním sloupci je tlačítko pro změnu stavu operace obsahující ikonu
@@ -351,7 +352,7 @@ uživatele.
 
 ### Přehled běžící operace
 
-![image](running-operation-overview.png){width="8cm"}
+<image src="images\running-operation-overview.png" width="38%" />
 
 V přehledu lze nalézt název operace, krátký popis operace, ukazatel
 stavu operace, tlačítko umožňující změnu stavu operace a nastavení.\
@@ -367,21 +368,21 @@ konfiguraci (vlastnost operace typu Configuration obsahující seznam
 objektů) instanci potomka třídy System.Windows.Window. Zobrazený nápis
 je vyčten ze stejné konfigurace.
 
-- .5 Tlačítko zpět Vždy se nachází vedle nadpisu daného okna a vrací GUI
+- Tlačítko zpět Vždy se nachází vedle nadpisu daného okna a vrací GUI
 o jeden krok zpět, na tu část GUI, ze které se na tu současnou uživatel
 dostal. Toto tlačítko se vždy chová stejně.
 
 ### Přehled zastavené operace
 
-![image](stopped-operation-overview.png){width="8cm"}
+<image src="images\stopped-operation-overview.png" width="38%" />
 
 Po zastavení operace kliknutím na tlačítko \"Stop\" vypadá přehled
 operace jako na obrázku výše.
 
 ### Konfigurace vzájemného rozmístění počítačů
 
-![image](screen-positions-settings-green-field.png){width="12cm"}
-![image](screen-positions-settings-red-field.png){width="12cm"}
+<image src="images\screen-positions-settings-green-field.png" width="48%" />
+<image src="images\screen-positions-settings-red-field.png" width="48%" />
 
 Konfigurace vzájemného rozmístění počítačů funguje tak, že ve chvíli,
 kdy uživatel klikne na nějaké pole obsahující název počítače (řetězec),
